@@ -1,0 +1,48 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="LibroTrueque.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LibroTrueque</title>
+    <style>
+        body { font-family: Tahoma, Arial, sans-serif; font-size: 14px; margin: 0; background: #f4f4f4; }
+        .cabecera { background: #2e6da4; color: white; padding: 10px 20px; }
+        .cabecera h1 { font-size: 18px; margin: 0; display: inline; }
+        .menu { background: #e8e8e8; border-bottom: 1px solid #bbb; padding: 6px 20px; }
+        .menu a { color: #2e6da4; text-decoration: none; margin-right: 15px; }
+        .menu a:hover { text-decoration: underline; }
+        .contenido { background: white; margin: 15px auto; padding: 20px; max-width: 900px; border: 1px solid #ccc; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #999; padding: 5px 8px; text-align: left; }
+        th { background: #e8e8e8; }
+        input[type=text], input[type=password], select, textarea {
+            padding: 4px; border: 1px solid #999; width: 280px; box-sizing: border-box; }
+        .pie { text-align: center; color: #888; font-size: 12px; margin: 15px; }
+    </style>
+</head>
+<body>
+    <form runat="server">
+        <div class="cabecera">
+            <h1>LibroTrueque</h1> - intercambio de libros escolares entre padres
+        </div>
+        <div class="menu">
+            <a href="Default.aspx">Cat&aacute;logo</a>
+            <% if (Session["uid"] != null) { %>
+            <a href="MisLibros.aspx">Mis libros</a>
+            <a href="Intercambios.aspx">Intercambios</a>
+            <a href="Salir.aspx">Salir (<%= Session["nombre"] %>)</a>
+            <% } else { %>
+            <a href="Entrar.aspx">Entrar</a>
+            <a href="Registro.aspx">Registro</a>
+            <% } %>
+        </div>
+        <div class="contenido">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+        <div class="pie">LibroTrueque - Proyecto final ISW-311</div>
+    </form>
+</body>
+</html>
