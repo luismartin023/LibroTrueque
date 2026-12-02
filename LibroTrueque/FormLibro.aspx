@@ -32,8 +32,15 @@
                 <asp:RequiredFieldValidator runat="server" ControlToValidate="ddlCondicion"
                     ErrorMessage="Elige el estado" CssClass="text-danger" Display="Dynamic" />
             </div>
+            <div class="mb-3">
+                <label>&iquest;Lo tienes o lo buscas?</label>
+                <asp:DropDownList ID="ddlTipo" runat="server" CssClass="form-select">
+                    <asp:ListItem Value="0">Lo tengo</asp:ListItem>
+                    <asp:ListItem Value="1">Lo busco</asp:ListItem>
+                </asp:DropDownList>
+            </div>
             <asp:Button ID="btnGuardar" runat="server" Text="Guardar"
                 CssClass="btn btn-primary" OnClick="btnGuardar_Click" />
             <a href="MisLibros.aspx" class="btn btn-outline-secondary">Cancelar</a>
-
+    </div>
 </asp:Content>

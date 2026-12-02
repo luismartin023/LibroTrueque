@@ -11,6 +11,7 @@ namespace LibroTrueque.Modelos
         public string Grado { get; set; }
         public string Condicion { get; set; }
         public bool Disponible { get; set; }
-        public string NombreDueno { get; set; }   // viene del JOIN, no de la tabla
+        public bool Buscado { get; set; }
+        public string NombreDueno { get; set; }
     }
 }

@@ -32,6 +32,7 @@ namespace LibroTrueque
             txtAutor.Text = libro.Autor;
             ddlGrado.SelectedValue = libro.Grado;
             ddlCondicion.SelectedValue = libro.Condicion;
+            ddlTipo.SelectedValue = libro.Buscado ? "1" : "0";
         }
 
         protected void btnGuardar_Click(object sender, EventArgs e)
@@ -39,7 +40,7 @@ namespace LibroTrueque
             if (!Page.IsValid) return;
             int? id = string.IsNullOrEmpty(hidId.Value) ? (int?)null : int.Parse(hidId.Value);
             new LibroDatos().Guardar(id, Uid, txtTitulo.Text.Trim(), txtAutor.Text.Trim(),
-                ddlGrado.SelectedValue, ddlCondicion.SelectedValue);
+                ddlGrado.SelectedValue, ddlCondicion.SelectedValue, ddlTipo.SelectedValue == "1");
             Response.Redirect("MisLibros.aspx");
         }
     }

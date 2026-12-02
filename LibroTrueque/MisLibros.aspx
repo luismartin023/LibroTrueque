@@ -10,8 +10,11 @@
             <asp:BoundField DataField="Autor" HeaderText="Autor" />
             <asp:BoundField DataField="Grado" HeaderText="Grado" />
             <asp:BoundField DataField="Condicion" HeaderText="Estado" />
+            <asp:TemplateField HeaderText="">
+                <ItemTemplate><%# (bool)Eval("Buscado") ? "Lo busco" : "Lo tengo" %></ItemTemplate>
+            </asp:TemplateField>
             <asp:TemplateField HeaderText="Disponible">
-                <ItemTemplate><%# (bool)Eval("Disponible") ? "S&iacute;" : "Intercambiado" %></ItemTemplate>
+                <ItemTemplate><%# (bool)Eval("Buscado") ? "-" : ((bool)Eval("Disponible") ? "S&iacute;" : "Intercambiado") %></ItemTemplate>
             </asp:TemplateField>
             <asp:TemplateField>
                 <ItemTemplate>

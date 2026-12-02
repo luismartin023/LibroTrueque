@@ -23,18 +23,19 @@ CREATE TABLE Libros (
     usuario_id  INT NOT NULL REFERENCES Usuarios(id),
     titulo      NVARCHAR(150) NOT NULL,
     autor       NVARCHAR(120) NOT NULL,
-    grado       NVARCHAR(60)  NOT NULL,      -- ej. "3ro secundaria"
-    condicion   NVARCHAR(30)  NOT NULL,      -- nuevo / bueno / usado
-    disponible  BIT NOT NULL DEFAULT 1
+    grado       NVARCHAR(60)  NOT NULL,
+    condicion   NVARCHAR(30)  NOT NULL,
+    disponible  BIT NOT NULL DEFAULT 1,
+    buscado     BIT NOT NULL DEFAULT 0
 );
 
 CREATE TABLE Intercambios (
     id              INT IDENTITY(1,1) PRIMARY KEY,
-    libro_propio_id INT NOT NULL REFERENCES Libros(id),   -- el que ofrece el proponente
-    libro_ajeno_id  INT NOT NULL REFERENCES Libros(id),   -- el que quiere a cambio
+    libro_propio_id INT NOT NULL REFERENCES Libros(id),
+    libro_ajeno_id  INT NOT NULL REFERENCES Libros(id),
     proponente_id   INT NOT NULL REFERENCES Usuarios(id),
     receptor_id     INT NOT NULL REFERENCES Usuarios(id),
-    estado          NVARCHAR(15) NOT NULL DEFAULT 'pendiente',  -- pendiente/aceptado/rechazado
+    estado          NVARCHAR(15) NOT NULL DEFAULT 'pendiente',
     fecha           DATETIME NOT NULL DEFAULT GETDATE()
 );
 GO
@@ -55,6 +56,11 @@ INSERT INTO Libros (usuario_id, titulo, autor, grado, condicion) VALUES
 (2, N'Historia Dominicana',      N'Editora ABC',      N'3ro secundaria', N'bueno'),
 (3, N'Inglés Intermedio',        N'Oxford',           N'2do secundaria', N'nuevo'),
 (3, N'Biología 3ro',             N'Norma',            N'3ro secundaria', N'usado');
+
+INSERT INTO Libros (usuario_id, titulo, autor, grado, condicion, buscado) VALUES
+(1, N'Física 5to',        N'Pearson',  N'5to secundaria', N'bueno', 1),
+(2, N'Lengua Española 4to', N'Editorial SM', N'4to secundaria', N'bueno', 1),
+(3, N'Matemáticas 4to',   N'Santillana', N'4to secundaria', N'usado', 1);
 
 INSERT INTO Intercambios (libro_propio_id, libro_ajeno_id, proponente_id, receptor_id)
 VALUES (3, 4, 1, 2);

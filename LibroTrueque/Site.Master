@@ -13,7 +13,7 @@
         .menu { background: #e8e8e8; border-bottom: 1px solid #bbb; padding: 6px 20px; }
         .menu a { color: #2e6da4; text-decoration: none; margin-right: 15px; }
         .menu a:hover { text-decoration: underline; }
-        .contenido { background: white; margin: 15px auto; padding: 20px; max-width: 900px; border: 1px solid #ccc; }
+        .contenido { background: white; margin: 15px auto; padding: 20px; max-width: 900px; border: 1px solid #ccc; overflow-x: auto; }
         table { border-collapse: collapse; width: 100%; }
         th, td { border: 1px solid #999; padding: 5px 8px; text-align: left; }
         th { background: #e8e8e8; }

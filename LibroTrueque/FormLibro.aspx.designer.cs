@@ -8,6 +8,7 @@
         protected global::System.Web.UI.WebControls.TextBox txtAutor;
         protected global::System.Web.UI.WebControls.DropDownList ddlGrado;
         protected global::System.Web.UI.WebControls.DropDownList ddlCondicion;
+    protected global::System.Web.UI.WebControls.DropDownList ddlTipo;
         protected global::System.Web.UI.WebControls.Button btnGuardar;
     }
 }
