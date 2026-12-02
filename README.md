@@ -8,18 +8,13 @@ indica los que busca, y puede proponer un intercambio: uno de sus
 libros por el de otro padre. Si el otro acepta, ambos ven el teléfono
 del otro para ponerse de acuerdo.
 
-## Como correrlo
+La base de datos se crea con `LibroTrueque.sql`, que ya trae datos de
+prueba.
 
-1. Ejecutar `LibroTrueque.sql` en SQL Server (LocalDB) para crear la
-   base de datos con los datos de prueba.
-2. Abrir `LibroTrueque.slnx` en Visual Studio.
-3. F5.
+Usuarios de prueba, la clave de los tres es 123456:
 
-## Usuarios de prueba
+- maria@correo.com
+- jose@correo.com
+- carmen@correo.com
 
-- maria@correo.com / 123456
-- jose@correo.com / 123456
-- carmen@correo.com / 123456
-
-María ya le propuso un intercambio a José, así que se puede entrar
-como José y aceptarlo para ver el flujo completo.
+María ya tiene una propuesta pendiente con José.
